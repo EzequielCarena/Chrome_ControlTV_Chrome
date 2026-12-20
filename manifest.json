@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Control Samsung TV",
+  "version": "1.0",
+  "description": "Control remoto rápido para Samsung Smart TV en red local.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Control Samsung TV"
+  },
+  "permissions": ["storage"]
+}

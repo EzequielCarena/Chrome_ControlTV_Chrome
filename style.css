@@ -1,0 +1,365 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  width: 230px;
+  background: #0d0d10;
+  color: #e4e4e7;
+  padding: 10px 12px 14px;
+}
+
+/* Barra de IP compacta arriba */
+.ip-bar {
+  display: flex;
+  align-items: center;
+  background: #1c1c21;
+  border: 1px solid #2b2b33;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 11px;
+  gap: 2px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
+.dot.connected {
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+.ip-prefix {
+  color: #a1a1aa;
+  font-weight: 600;
+}
+
+.ip-bar input {
+  width: 36px;
+  background: #0d0d10;
+  border: 1px solid #3f3f46;
+  border-radius: 4px;
+  color: #89b4fa;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 1px 2px;
+  text-align: center;
+  outline: none;
+}
+
+.ip-bar button {
+  margin-left: auto;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ip-bar button:hover {
+  background: #1d4ed8;
+}
+
+.status-text {
+  text-align: center;
+  font-size: 9.5px;
+  color: #71717a;
+  margin: 4px 0 8px;
+}
+
+/* Cuerpo del control remoto */
+.remote {
+  background: linear-gradient(145deg, #2b2c30 0%, #1d1e22 100%);
+  border-radius: 18px;
+  padding: 16px 18px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  border: 1px solid #32333a;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  color: #e4e4e7;
+  transition: transform 0.08s ease, background 0.15s ease, filter 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.93);
+  filter: brightness(1.25);
+}
+
+.row-top {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 14px;
+}
+
+.row-space {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+/* Botones circulares generales */
+.btn-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #33343a;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-circle:hover {
+  background: #3f4048;
+}
+
+.btn-power {
+  width: 36px;
+  height: 26px;
+  border-radius: 13px;
+}
+
+/* Botón 123 */
+.icon-123 {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #f4f4f5;
+}
+
+/* Botón de 4 puntos de colores */
+.color-dots {
+  display: grid;
+  grid-template-columns: 6px 6px;
+  gap: 3px;
+  transform: rotate(45deg);
+}
+
+.color-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+}
+
+.d-red { background: #ef4444; }
+.d-green { background: #22c55e; }
+.d-yellow { background: #eab308; }
+.d-blue { background: #3b82f6; }
+
+/* Rueda circular D-Pad */
+.dpad-ring {
+  position: relative;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  background: #141417;
+  margin: 18px auto 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #2c2d33;
+  overflow: hidden;
+}
+
+.dpad-dir {
+  position: absolute;
+  background: transparent;
+  z-index: 1;
+}
+
+.dpad-dir:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dpad-up {
+  top: 0; left: 24px; right: 24px; height: 42px;
+}
+.dpad-down {
+  bottom: 0; left: 24px; right: 24px; height: 42px;
+}
+.dpad-left {
+  left: 0; top: 24px; bottom: 24px; width: 42px;
+}
+.dpad-right {
+  right: 0; top: 24px; bottom: 24px; width: 42px;
+}
+
+.dpad-ok {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #3a3b42;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  z-index: 2;
+}
+
+.dpad-ok:hover {
+  background: #484952;
+}
+
+.dpad-ok:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+/* Fila Volver / Home / Play */
+.nav-row {
+  margin-bottom: 18px;
+}
+
+.btn-nav {
+  width: 40px;
+  height: 40px;
+}
+
+/* Palancas de Volumen y Canal */
+.rockers-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px;
+  margin-bottom: 16px;
+}
+
+.rocker-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 58px;
+}
+
+.rocker-label {
+  background: transparent;
+  color: #e4e4e7;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  height: 24px;
+  line-height: 22px;
+}
+
+.rocker-label:hover {
+  color: #ffffff;
+}
+
+.rocker-bar {
+  width: 58px;
+  height: 12px;
+  border-radius: 6px;
+  background: #121215;
+  border: 1px solid #3c3d45;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.12);
+  margin: 2px 0;
+}
+
+.rocker-bar:hover {
+  background: #22232a;
+}
+
+/* Botones de Apps abajo */
+.apps-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.apps-center {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: -12px;
+}
+
+.btn-app {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #2d2e34;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  font-weight: 700;
+  color: #f4f4f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.05;
+}
+
+.btn-app:hover {
+  background: #3d3e46;
+}
+
+.app-netflix {
+  font-size: 8.5px;
+  letter-spacing: 0.4px;
+}
+
+.app-www {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.app-prime {
+  font-size: 9px;
+}
+
+.app-disney {
+  font-size: 8.5px;
+}
+
+/* Barra de texto para teclado de PC */
+.text-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.text-bar input {
+  flex: 1;
+  background: #1c1c21;
+  border: 1px solid #32333a;
+  border-radius: 6px;
+  color: #f4f4f5;
+  font-size: 11px;
+  padding: 5px 8px;
+  outline: none;
+}
+
+.text-bar input:focus {
+  border-color: #3b82f6;
+}
+
+.text-bar button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text-bar button:hover {
+  background: #1d4ed8;
+}

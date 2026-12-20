@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Samsung TV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barra superior compacta de conexión -->
+  <div class="ip-bar">
+    <span class="dot" id="statusDot" title="Estado"></span>
+    <span class="ip-prefix">192.168.0.</span>
+    <input type="number" id="ipLast" min="1" max="254" placeholder="62">
+    <button id="btnConnect" title="Conectar">OK</button>
+  </div>
+  <div class="status-text" id="statusText">Desconectado</div>
+   <div class="text-bar">
+    <input type="text" id="tvText" placeholder="Escribir en la TV...">
+    <button id="btnSendText" title="Enviar texto y buscar">↵</button>
+         </div>
+  <!-- Cuerpo del control remoto igual al original -->
+  <div class="remote">
+    <!-- Fila 1: Encendido a la izquierda -->
+    <div class="row-top">
+      <button class="btn-circle btn-power" data-key="KEY_POWER" title="Encender/Apagar">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="#f87171" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Fila 2: 123 y Botón de Colores -->
+    <div class="row-space">
+      <button class="btn-circle btn-123" data-key="KEY_MORE" title="Números / Más">
+        <span class="icon-123">123</span>
+      </button>
+      <button class="btn-circle btn-colors" data-key="KEY_RED" title="Opciones / Color">
+        <span class="color-dots">
+          <i class="d-red"></i>
+          <i class="d-green"></i>
+          <i class="d-yellow"></i>
+          <i class="d-blue"></i>
+        </span>
+      </button>
+    </div>
+
+    <!-- Rueda D-Pad circular -->
+    <div class="dpad-ring">
+      <button class="dpad-dir dpad-up" data-key="KEY_UP" title="Arriba"></button>
+      <button class="dpad-dir dpad-down" data-key="KEY_DOWN" title="Abajo"></button>
+      <button class="dpad-dir dpad-left" data-key="KEY_LEFT" title="Izquierda"></button>
+      <button class="dpad-dir dpad-right" data-key="KEY_RIGHT" title="Derecha"></button>
+      <button class="dpad-ok" data-key="KEY_ENTER" title="OK"></button>
+    </div>
+
+    <!-- Fila 3: Volver, Home, Play/Pausa -->
+    <div class="row-space nav-row">
+      <button class="btn-circle btn-nav" data-key="KEY_RETURN" title="Volver">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14L4 9l5-5"/>
+          <path d="M4 9h10a5 5 0 0 1 0 10h-3"/>
+        </svg>
+      </button>
+      <button class="btn-circle btn-nav" data-key="KEY_HOME" title="Home">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+      </button>
+      <button class="btn-circle btn-nav" data-key="KEY_PLAY_BACK" title="Play / Pausa">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round">
+          <polygon points="5,5 13,12 5,19"/>
+          <line x1="16" y1="6" x2="16" y2="18"/>
+          <line x1="20" y1="6" x2="20" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Fila 4: Palancas de Volumen y Canal -->
+    <div class="rockers-area">
+      <!-- Palanca Volumen -->
+      <div class="rocker-col">
+        <button class="rocker-label" data-key="KEY_VOLUP" title="Subir Volumen">+</button>
+        <button class="rocker-bar" data-key="KEY_MUTE" title="Mute (Silenciar)"></button>
+        <button class="rocker-label" data-key="KEY_VOLDOWN" title="Bajar Volumen">−</button>
+      </div>
+
+      <!-- Palanca Canal -->
+      <div class="rocker-col">
+        <button class="rocker-label" data-key="KEY_CHUP" title="Canal Siguiente">⌃</button>
+        <button class="rocker-bar" data-key="KEY_CH_LIST" title="Lista de Canales"></button>
+        <button class="rocker-label" data-key="KEY_CHDOWN" title="Canal Anterior">⌄</button>
+      </div>
+    </div>
+
+    <!-- Fila 5: Apps (Netflix, WWW, Prime Video, Disney+) -->
+    <div class="apps-area">
+      <button class="btn-app app-netflix" data-key="KEY_NETFLIX" title="Netflix">NETFLIX</button>
+      <div class="apps-center">
+        <button class="btn-app app-www" data-key="KEY_WEB" title="Navegador">WWW</button>
+        <button class="btn-app app-disney" data-key="KEY_DISNEY" title="Disney+">Disney+</button>
+      </div>
+      <button class="btn-app app-prime" data-key="KEY_PRIME" title="Prime Video">
+        prime<br>video
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
